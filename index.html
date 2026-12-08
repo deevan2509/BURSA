@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MIIP Desk — Intermediate study guide</title>
+  <meta name="description" content="An interactive study guide to the Malaysian Indian Investment Programme, Level 2 Intermediate: Bursa market structure, portfolios, ratios, corporate actions, and charting." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' transform='rotate(45 16 16)' fill='none' stroke='%23e7c98a' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%233ddec8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#market">Skip to content</a>
+  <div class="progress" id="progress"></div>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true"><span></span></span>
+      <span><strong>MIIP DESK</strong><br /><em>INTERMEDIATE</em></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open sections">Menu</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#market">Market</a>
+      <a href="#assets">Assets</a>
+      <a href="#mix">Mix</a>
+      <a href="#ratios">Ratios</a>
+      <a href="#actions">Actions</a>
+      <a href="#mind">Mind</a>
+      <a href="#charts">Charts</a>
+      <a href="#plan">Plan</a>
+    </nav>
+  </header>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Malaysian Indian Investment Programme · Level 2</p>
+        <h1>Read the market <span>before</span> you trade it.</h1>
+        <p class="lede">A study desk for the intermediate course: how Bursa Malaysia is built, how a portfolio mixes growth and income, how the ratios on a stock card fit together, and how a chart earns a place in a trading plan.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#ratios">Open the ratio lab</a>
+          <a class="btn ghost" href="#plan">Size a trade</a>
+        </div>
+      </div>
+      <figure class="canvas-card">
+        <canvas id="heroCanvas" aria-label="Illustrative market cycle"></canvas>
+        <figcaption>A drawn cycle, not a live quote.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap kpis">
+      <div class="kpi"><b>22 Mar 2025</b><span>Day 1 · diversification, fundamentals, corporate actions</span></div>
+      <div class="kpi"><b>Day 2</b><span>Charting, plans, and a simulated trade</span></div>
+      <div class="kpi"><b>1 : 2</b><span>Minimum reward the plan asks for each unit of risk</span></div>
+      <div class="kpi"><b>100</b><span>Shares in one board lot</span></div>
+    </div>
+    <div class="tape" aria-hidden="true">
+      <div class="tape-track">
+        <span><b>MAYBANK</b> universal bank</span><span><b>PBBANK</b> retail bank</span><span><b>TENAGA</b> utility</span><span><b>TM</b> fixed broadband</span><span><b>AXIATA</b> regional telco</span><span><b>MRDIY</b> high-volume retail</span><span><b>PADINI</b> fashion</span><span><b>0820EA</b> KLCI ETF</span><span><b>5176</b> Sunway REIT</span><span><b>0400GB</b> DanaInfra sukuk</span>
+        <span><b>MAYBANK</b> universal bank</span><span><b>PBBANK</b> retail bank</span><span><b>TENAGA</b> utility</span><span><b>TM</b> fixed broadband</span><span><b>AXIATA</b> regional telco</span><span><b>MRDIY</b> high-volume retail</span><span><b>PADINI</b> fashion</span><span><b>0820EA</b> KLCI ETF</span><span><b>5176</b> Sunway REIT</span><span><b>0400GB</b> DanaInfra sukuk</span>
+      </div>
+    </div>
+  </header>
+  <p class="note">Teaching figures from the programme, rebuilt here as worked examples. They are not live prices. This page is a personal study guide, not an official Bursa Malaysia site, and not a recommendation to buy or sell.</p>
+
+  <section class="band" id="market">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Chapter 4 · the marketplace</p>
+        <h2>One exchange, two jobs, three boards.</h2>
+        <p>Bursa Malaysia runs the market and polices its front line, and it is also a listed business that has to create value for its own shareholders. You meet that market through a broker.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">Dual role</span>
+          <h3>Operator and regulator</h3>
+          <div class="stat-row"><span>Market operator</span><b>Capital raising</b></div>
+          <p>The exchange provides the pipes: listing, trading, and the infrastructure that lets companies raise money.</p>
+          <div class="stat-row"><span>Front-line regulator</span><b>Rules on issuers</b></div>
+          <p>It enforces listing rules on companies and on intermediaries, in the service of a fair, efficient, liquid, and transparent market.</p>
+          <div class="stat-row"><span>Commercial entity</span><b>Shareholder value</b></div>
+          <p>Alongside that public role, Bursa is run as a company.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Participating organisation</span>
+          <h3>The broker in the middle</h3>
+          <ul>
+            <li>A licensed financial firm.</li>
+            <li>It facilitates buying and selling.</li>
+            <li>It gives you an online or offline trading platform.</li>
+            <li>It is expected to be adequately funded and properly governed.</li>
+          </ul>
+          <p>To trade, open a Central Depository System account and a trading account with a stockbroker. Orders go through a dealer’s representative: a salaried dealer, or a commissioned remisier. Market pages, announcements, and the retail view live on <a href="https://www.bursamalaysia.com" rel="noopener">bursamalaysia.com</a> and MyBURSA.</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">As of 6 Feb 2025 in the module</span>
+          <h3>Where companies list</h3>
+          <div class="chart-box short"><canvas id="marketChart"></canvas></div>
+          <ul>
+            <li><b>Main Market, 811.</b> The established names, and the home of most listings. Handwritten class notes flag this as the safer board.</li>
+            <li><b>ACE Market, 205.</b> Newer companies with a smaller capital base and a product or service that still has to prove it can scale. Higher risk sits with the higher hope.</li>
+            <li><b>LEAP Market, 51.</b> A fundraising venue for SMEs, intermediaries, and sophisticated investors.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Module timetable</span>
+          <h3>Session clock</h3>
+          <div class="hours">
+            <div class="hour"><span>Pre-opening</span><b>8.30am</b></div>
+            <div class="hour"><span>Opening auction, first session</span><b>9.00am</b></div>
+            <div class="hour"><span>End of first session</span><b>12.30pm</b></div>
+            <div class="hour"><span>Pre-opening, second session</span><b>2.00pm</b></div>
+            <div class="hour"><span>Main trading, second session</span><b>2.30pm</b></div>
+            <div class="hour"><span>Pre-closing</span><b>4.45pm</b></div>
+            <div class="hour"><span>Closing auction / trading at last</span><b>4.50pm</b></div>
+            <div class="hour"><span>End of day</span><b>5.00pm</b></div>
+          </div>
+          <p>The words that travel with every contract: a board lot is 100 shares, a dividend is profit paid out, a contract note is the transaction statement, and the CDS statement is the record of ownership.</p>
+        </article>
+      </div>
+      <div class="split" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">Worked trade</span>
+          <h3>Maybank, March 2025</h3>
+          <p>Buy 10 lots, 1,000 shares, at RM9.00 on 1 March. Sell them at RM9.35 on 19 March. Gross profit is (9.35 − 9.00) × 1,000 = <b>RM350</b>, before costs.</p>
+          <ul>
+            <li>Stamp duty 0.10%, minimum RM1, maximum RM1,000, rounded up to the next ringgit.</li>
+            <li>Clearing fee 0.03%, maximum RM1,000.</li>
+            <li>Brokerage anywhere from 0.03% to 0.6%, with a broker minimum between RM3 and RM28. The module’s industry standard is 0.42% with a RM12 minimum.</li>
+          </ul>
+        </article>
+        <form class="panel" id="feeForm">
+          <h3>Cost the round trip</h3>
+          <div class="grid-2">
+            <div class="field"><label for="feeShares">Shares</label><input id="feeShares" type="number" value="1000" min="0" step="100" /></div>
+            <div class="field"><label for="feeRate">Brokerage %</label><input id="feeRate" type="number" value="0.42" min="0" step="0.01" /></div>
+            <div class="field"><label for="feeBuy">Buy price</label><input id="feeBuy" type="number" value="9" min="0" step="0.01" /></div>
+            <div class="field"><label for="feeSell">Sell price</label><input id="feeSell" type="number" value="9.35" min="0" step="0.01" /></div>
+            <div class="field"><label for="feeMin">Broker minimum (RM)</label><input id="feeMin" type="number" value="12" min="0" step="1" /></div>
+          </div>
+          <div class="out" id="feeOut"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="assets">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Chapter 3 · asset classes</p>
+        <h2>Cash is a parking spot. Assets are the engine.</h2>
+        <p>Class notes put it plainly: income can be spent, wealth sits in assets, and the useful surplus is an asset that earns. The module lines the choices up from overnight cash to listed shares.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Under one year</span>
+          <h3>Money market</h3>
+          <p>Short-term instruments, inside 365 days. Malaysian Monetary Exchange is the module’s example of the wholesale venue. Money-market funds were noted around 1–3%, a small step above savings, and easy to turn back into cash. The capital market is the long-term side of the same street, and listed shares live there.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Lend, then wait</span>
+          <h3>Bonds and sukuk</h3>
+          <p>A government bond is the state borrowing from the public. Default risk on Malaysian Government Securities is treated as very low, and coupons plus principal are guaranteed by that promise. When interest rates rise, existing bond prices fall. That curve is the whole fixed-income story in one picture.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Own the business</span>
+          <h3>Equity</h3>
+          <p>Ordinary shares are the everyday listed stock: variable dividends and, typically, the vote. Preference shares take a fixed dividend, stand ahead of ordinary holders if the company is wound down, move less, and do not vote. The class note beside Allianz is a reminder that the mother share and the preference share are different claims on the same firm.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Property, packaged</span>
+          <h3>Real estate and REITs</h3>
+          <p>Direct buildings tie up capital and time. A REIT owns or finances income property and lets you hold the rent roll as a traded unit.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Stuff, and the rest</span>
+          <h3>Commodities and alternatives</h3>
+          <p>Commodities sit in their own class. Alternatives in the module cover derivatives and infrastructure: useful, and a different risk from owning a bank share.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Not an asset class</span>
+          <h3>The index</h3>
+          <p>An index is a measuring stick. The FBM KLCI is a capitalisation-weighted basket of the 30 largest Bursa companies. Weights follow size, so the big banks carry the heaviest influence. A constituent that falls behind can be replaced. The S&amp;P 500 is the same idea on a US stage. You can buy a fund that tracks an index. The index itself is not something you own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="mix">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 1 · portfolio</p>
+        <h2>Three listed tools, one allocation.</h2>
+        <p>ETFs, REITs, and exchange-traded bonds and sukuk let a Bursa portfolio hold equities, property income, and fixed income without leaving the exchange.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">Equity sleeve</span>
+          <h3>ETFs</h3>
+          <p>A fund that holds a basket and trades like a share. Most aim to copy an index rather than beat it. Passive means the weights stay close to the benchmark. Active means a manager tries to outgrow it, and usually charges more for the attempt.</p>
+          <ul>
+            <li>Index, commodity, bond, and Shariah-compliant versions all exist. On Bursa: FBM KLCI ETF (0820EA), TradePlus Shariah Gold Tracker (0828EA), and the Dow Jones Islamic Market Malaysia Titans 25 ETF (0821EA).</li>
+            <li>One trade spreads you across many issuers. Holdings are usually published daily. Total expense ratios in the notes run about 0.05% to 1%, against about 0.50% to 2.50% for mutual funds.</li>
+            <li>You still take market risk. Thin ETFs can be awkward to deal, and the fund can drift from its index by the cost of fees and trading.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Property sleeve</span>
+          <h3>REITs</h3>
+          <p>Equity REITs own buildings and live on rent. Mortgage REITs live on interest from property loans. Hybrids mix the two. Listed examples in the course: Sunway REIT, IGB REIT, Axis REIT, Pavilion REIT.</p>
+          <ul>
+            <li>You can start with the price of units, not the price of a mall. Units trade. Professionals run the buildings. Payouts come from rent.</li>
+            <li>Rates, tourism, and occupancy move the price. A REIT that pays out most of its income has less cash left to fund its own growth.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Income sleeve</span>
+          <h3>ETBS</h3>
+          <p>Bonds and sukuk listed on Bursa. A bond pays a coupon. A sukuk pays a profit share from an asset or project, structured to avoid interest. Principal returns at maturity, from one year out to ten and beyond.</p>
+          <ul>
+            <li>DanaInfra’s 4.58% sukuk due 2028 (0400GB) was the first ETBS, raised for the MRT, and carries a government guarantee.</li>
+            <li>Prices move opposite to interest rates. The issuer can default. The income is calmer than equities, and inflation can outrun a fixed coupon.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:16px">
+        <form class="panel">
+          <h3>Build the mix</h3>
+          <p>The programme’s illustration is 60% ETFs, 20% REITs, 20% ETBS. Conservative readers were told to lean toward ETBS and REITs. Aggressive readers keep more in the equity ETF.</p>
+          <div class="chips">
+            <button type="button" class="chip on" data-profile="60,20,20">Programme 60 / 20 / 20</button>
+            <button type="button" class="chip" data-profile="75,15,10">Growth tilt</button>
+            <button type="button" class="chip" data-profile="30,35,35">Income tilt</button>
+            <button type="button" class="chip" data-profile="20,25,55">Conservative</button>
+          </div>
+          <div class="field"><label for="a-etf">ETFs <span id="v-etf"></span></label><input id="a-etf" type="range" min="0" max="100" value="60" /></div>
+          <div class="field"><label for="a-reit">REITs <span id="v-reit"></span></label><input id="a-reit" type="range" min="0" max="100" value="20" /></div>
+          <div class="field"><label for="a-etbs">ETBS <span id="v-etbs"></span></label><input id="a-etbs" type="range" min="0" max="100" value="20" /></div>
+          <p id="allocStory"></p>
+        </form>
+        <article class="card">
+          <div class="chart-box"><canvas id="allocChart"></canvas></div>
+          <h3>Same market, different behaviour</h3>
+          <table>
+            <thead><tr><th></th><th>ETF</th><th>Unit trust</th></tr></thead>
+            <tbody>
+              <tr><td>Listed</td><td>Yes</td><td>No</td></tr>
+              <tr><td>Aim</td><td>Usually track an index</td><td>Usually try to beat a benchmark</td></tr>
+              <tr><td>Fee</td><td>Lower</td><td>Higher</td></tr>
+              <tr><td>Sales charge</td><td>Brokerage, no sales charge</td><td>Some up to 6%</td></tr>
+              <tr><td>Price</td><td>Through the trading day</td><td>Once a day, at NAV</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">Case · 0820EA</span>
+          <h3>FTSE Bursa Malaysia KLCI ETF</h3>
+          <p>Thirty large, liquid companies across banks, energy, telecommunications, and consumer goods. The notes put a historical dividend yield near 3–4% and treat it as a core holding: one position instead of thirty stock-picking decisions.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Case · 5176</span>
+          <h3>Sunway REIT</h3>
+          <p>Retail, hospitality, office, and healthcare, including Sunway Pyramid, Sunway Resort, and Sunway Medical Centre. The programme cites a 5–6% dividend yield, high occupancy, and the township pipeline around the assets. Property income that does not require you to be the landlord.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Case · 0400GB</span>
+          <h3>DanaInfra 4.58% sukuk</h3>
+          <p>A government-guaranteed retail sukuk funding the MRT. The coupon is 4.58% a year. In a portfolio it is the piece that is supposed to sit still when equities do not.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="ratios">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 1 · fundamental analysis</p>
+        <h2>A business first, then the ratios.</h2>
+        <p>A business model is how a company creates, delivers, and gets paid. Industry position is its standing against rivals: share, brand, cost, or a niche. The ratios only make sense after that sentence is clear.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card"><span class="tag">MAYBANK</span><h3>Universal bank</h3><p>Retail, corporate, investment, asset management, and Islamic banking. Paid by interest, fees, and commissions. Largest Malaysian bank by assets and market value, with an ASEAN footprint.</p></article>
+        <article class="card"><span class="tag">PBBANK</span><h3>Retail and SME lender</h3><p>Home loans, car loans, SME financing. Income is mostly the spread on lending. One of the most profitable domestic franchises.</p></article>
+        <article class="card"><span class="tag">TM</span><h3>Subscription network</h3><p>Unifi broadband, fixed line, and enterprise data. Recurring fees. Leader in fixed broadband.</p></article>
+        <article class="card"><span class="tag">AXIATA</span><h3>Regional mobile group</h3><p>CelcomDigi at home, operators across Asia. Subscriptions, data, and enterprise digital work. Competes with Maxis and U Mobile locally.</p></article>
+        <article class="card"><span class="tag">MRDIY</span><h3>High volume, low price</h3><p>Hardware and home improvement at thin margins and high turnover, pushed out through a wide store network.</p></article>
+        <article class="card"><span class="tag">PADINI</span><h3>Local fast fashion</h3><p>Padini, Vincci, Seed. Sells through its own stores and counters, and shares the mall with Uniqlo and H&amp;M.</p></article>
+      </div>
+      <p style="color:var(--muted)">The programme points at two short films for this session: <a href="https://www.youtube.com/watch?v=6dKIOSe2A2o" rel="noopener">ten business models</a>, and later <a href="https://www.youtube.com/watch?v=ytVvDF7AzxE" rel="noopener">Buffett on judging management</a>.</p>
+
+      <div class="split" style="margin-top:8px">
+        <form class="panel" id="ratioLab">
+          <h3>Ratio lab</h3>
+          <p id="exNote">Amounts are in billions of ringgit where the example says so, except per-share figures, which are in ringgit.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-ex="npm">Maybank NPM</button>
+            <button type="button" class="chip" data-ex="roa">TNB ROA</button>
+            <button type="button" class="chip" data-ex="roe">Top Glove ROE</button>
+            <button type="button" class="chip" data-ex="per">Maybank PER</button>
+            <button type="button" class="chip" data-ex="pbr">TNB PBR</button>
+            <button type="button" class="chip" data-ex="dy">Public Bank yield</button>
+            <button type="button" class="chip" data-ex="epsg">Maybank EPSG</button>
+            <button type="button" class="chip" data-ex="ngr">TNB gearing</button>
+            <button type="button" class="chip" data-ex="derst">Public Bank short debt</button>
+            <button type="button" class="chip" data-ex="derlt">Sime Plantation long debt</button>
+            <button type="button" class="chip" data-ex="tler">Top Glove liabilities</button>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Revenue</label><input id="npmRev" data-k="rev" type="number" step="any" placeholder="NPM" /></div>
+            <div class="field"><label>Net profit</label><input id="npmNp" data-k="npmProfit" type="number" step="any" /></div>
+            <div class="field"><label>Total assets</label><input id="roaA" data-k="assets" type="number" step="any" placeholder="ROA" /></div>
+            <div class="field"><label>Profit for ROA</label><input id="roaP" data-k="roaProfit" type="number" step="any" /></div>
+            <div class="field"><label>Equity for ROE</label><input id="roeE" data-k="roeEquity" type="number" step="any" /></div>
+            <div class="field"><label>Profit for ROE</label><input id="roeP" data-k="roeProfit" type="number" step="any" /></div>
+            <div class="field"><label>Share price</label><input id="vPrice" data-k="price" type="number" step="any" /></div>
+            <div class="field"><label>EPS</label><input id="vEps" data-k="eps" type="number" step="any" /></div>
+            <div class="field"><label>Book value / share</label><input id="vBvps" data-k="bvps" type="number" step="any" /></div>
+            <div class="field"><label>Dividend / share</label><input id="vDps" data-k="dps" type="number" step="any" /></div>
+            <div class="field"><label>EPS this year</label><input id="epsNow" data-k="now" type="number" step="any" /></div>
+            <div class="field"><label>EPS last year</label><input id="epsPrev" data-k="prev" type="number" step="any" /></div>
+            <div class="field"><label>Total debt</label><input id="ngrDebt" data-k="debt" type="number" step="any" /></div>
+            <div class="field"><label>Cash</label><input id="ngrCash" data-k="cash" type="number" step="any" /></div>
+            <div class="field"><label>Equity for gearing</label><input id="ngrEq" data-k="ngrEquity" type="number" step="any" /></div>
+            <div class="field"><label>Short-term debt</label><input id="derSt" data-k="st" type="number" step="any" /></div>
+            <div class="field"><label>Equity for DER-ST</label><input id="derStE" data-k="stEquity" type="number" step="any" /></div>
+            <div class="field"><label>Long-term debt</label><input id="derLt" data-k="lt" type="number" step="any" /></div>
+            <div class="field"><label>Equity for DER-LT</label><input id="derLtE" data-k="ltEquity" type="number" step="any" /></div>
+            <div class="field"><label>Total liabilities</label><input id="tlerL" data-k="liab" type="number" step="any" /></div>
+            <div class="field"><label>Equity for TLER</label><input id="tlerE" data-k="tlerEquity" type="number" step="any" /></div>
+          </div>
+        </form>
+        <div>
+          <article class="card out" id="ratioOut"></article>
+          <article class="card" style="margin-top:16px">
+            <h3>Valuation, side by side</h3>
+            <p>Programme comparison, not a live screen. Maybank is the dividend case. MR DIY is the growth multiple. Top Glove is a recovery multiple with a thin yield. TNB sits in the middle.</p>
+            <div class="chart-box"><canvas id="valChart"></canvas></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <h3>How the formulas read</h3>
+          <table>
+            <tbody>
+              <tr><td>NPM</td><td>Net profit ÷ revenue</td></tr>
+              <tr><td>ROA</td><td>Net profit ÷ total assets</td></tr>
+              <tr><td>ROE</td><td>Net profit ÷ equity</td></tr>
+              <tr><td>PER</td><td>Price ÷ earnings per share (trailing four quarters in the notes)</td></tr>
+              <tr><td>PBR</td><td>Price ÷ book value per share</td></tr>
+              <tr><td>DY</td><td>Annual dividend per share ÷ price</td></tr>
+              <tr><td>EPSG</td><td>(EPS now − EPS last year) ÷ EPS last year</td></tr>
+              <tr><td>NGR</td><td>(Total debt − cash) ÷ equity</td></tr>
+              <tr><td>DER-ST</td><td>Short-term debt ÷ equity</td></tr>
+              <tr><td>DER-LT</td><td>Long-term debt ÷ equity</td></tr>
+              <tr><td>TLER</td><td>Total liabilities ÷ equity</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="card">
+          <h3>Leverage on the same four names</h3>
+          <p>Maybank is shown in net cash with a tiny short-term debt ratio, and a TLER of 10 because a bank’s deposits are liabilities. TNB carries 60% net gearing that the notes call tolerable for a utility. MR DIY is net cash. Top Glove’s liabilities are 0.6× equity in the example.</p>
+          <div class="chart-box short"><canvas id="levChart"></canvas></div>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">Management</span>
+          <h3>Who is steering</h3>
+          <ul>
+            <li>A board with independent directors, a CEO with a record, and reports you can actually read.</li>
+            <li>Managers who own shares tend to care about the same decade you do.</li>
+            <li>Strategy you can see in capital spending, cost control, and how the firm behaved in a shock such as 2020.</li>
+            <li>ROE and ROA are the scoreboard of that behaviour. Debt only flatters ROE when the cash can carry it.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Moat</span>
+          <h3>Why a rival cannot copy it</h3>
+          <ul>
+            <li>Position and brand: Public Bank’s franchise, Nestlé’s shelf, Maybank and CIMB across ASEAN, AirAsia’s cost base, Inari’s place in the chip-test chain.</li>
+            <li>Scale and process: Petronas Gas, and automation at a glove line such as Hartalega, against a plantation sector that still depends on labour.</li>
+            <li>Technology and policy: payments firms, Penang equipment names such as ViTrox and Greatech, and GLCs such as Tenaga that sit inside regulated systems.</li>
+            <li>Resources and routes: palm oil, rubber, LNG, and ports on the Strait of Malacca. Partnerships such as Petronas with Aramco, or Proton with Geely, extend that edge.</li>
+          </ul>
+          <p>The course case study then drops these ratios onto a stock card — revenue, profit, margin, EPS, net assets per share, then EPSG, yield, PBR, PER, ROE, gearing — and only after that opens the chart.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="actions">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 1 · corporate actions</p>
+        <h2>The share count changes. Know what you still own.</h2>
+        <p>Companies pay you, give you shares, offer you more shares, buy shares back, or glue shares together. Your wealth on the morning of the action is not the same thing as the number of shares in the account.</p>
+      </div>
+      <div class="split">
+        <form class="panel">
+          <h3>Run an action</h3>
+          <div class="field">
+            <label for="actKind">Action</label>
+            <select id="actKind">
+              <option value="bonus">Bonus issue</option>
+              <option value="rights">Rights issue</option>
+              <option value="consol">Share consolidation</option>
+              <option value="div">Cash dividend</option>
+              <option value="buy">Share buyback</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label id="labShares" for="actShares">Shares you hold</label><input id="actShares" type="number" value="1000" min="0" /></div>
+            <div class="field"><label for="actPrice">Price now (RM)</label><input id="actPrice" type="number" value="10" min="0" step="0.01" /></div>
+            <div class="field"><label id="labA" for="actA">New shares (A)</label><input id="actA" type="number" value="1" step="any" /></div>
+            <div class="field"><label id="labB" for="actB">For every (B) held</label><input id="actB" type="number" value="1" step="any" /></div>
+            <div class="field" id="issueWrap" style="display:none"><label for="actIssue">Rights price (RM)</label><input id="actIssue" type="number" value="1" min="0" step="0.01" /></div>
+          </div>
+          <div class="out" id="actOut"></div>
+        </form>
+        <div>
+          <article class="card">
+            <h3>What each one is for</h3>
+            <div class="stat-row"><span>Dividend</span><b>Profit, paid out</b></div>
+            <p>Cash, extra shares, or a one-off special. Interim dividends come before year-end. Final dividends follow shareholder approval. Key dates run announcement, ex-date, record date, payment. Malaysia’s single-tier system means the cash dividend is tax-exempt for the holder. The company needs retained earnings, and the Companies Act 2016 plus the listing rules sit over the decision.</p>
+            <div class="stat-row"><span>Bonus</span><b>Free shares</b></div>
+            <p>A 1-for-2 bonus gives one new share for every two held, funded from retained earnings or share premium. A 1-for-1 bonus takes a RM10 share toward RM5. Market value is unchanged. The price is simply easier to deal in smaller pieces, and EPS falls in proportion.</p>
+            <div class="stat-row"><span>Rights</span><b>Discounted new shares</b></div>
+            <p>A 1-for-4 at RM1 lets you buy one new share for every four you hold. You have about 14 to 21 days to subscribe, sell the rights, or let them lapse. Lapsing dilutes you. The cash usually funds expansion, debt repayment, or a thicker balance sheet.</p>
+            <div class="stat-row"><span>Buyback</span><b>Fewer shares</b></div>
+            <p>The company buys its own stock, up to 10% of issued shares, from retained earnings. Treasury shares can be resold, cancelled, or used for staff, and can be held up to 10 years. EPS rises because profit is divided by fewer shares. The signal is often “we think the price is low.” Announcements go through Bursa, and the exercise cannot be a disguise for manipulation.</p>
+          </article>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">Company warrants</span>
+          <h3>A right, with an expiry</h3>
+          <p>The company gives you the right, not the duty, to buy its shares at a fixed exercise price before a date. These are the company’s own warrants, not structured warrants from a bank. They trade under codes such as -WA. They raise cash or sweeten a rights issue. They use less capital than the mother share, they expire, and exercise prints new shares, which dilutes everyone else.</p>
+          <table>
+            <thead><tr><th>Warrant</th><th>Exercise</th><th>Warrant</th><th>Mother</th><th>Expiry</th></tr></thead>
+            <tbody>
+              <tr><td>TOPGLOV-WA</td><td>1.270</td><td>0.235</td><td>0.845</td><td>9 Feb 2030</td></tr>
+              <tr><td>SCGBHD-WA</td><td>0.275</td><td>0.825</td><td>1.110</td><td>31 Oct 2027</td></tr>
+              <tr><td>MNHLDG-WA</td><td>0.200</td><td>0.865</td><td>1.080</td><td>2 Mar 2028</td></tr>
+            </tbody>
+          </table>
+          <p>Prices are the programme’s snapshot. Intrinsic value is mother price minus exercise price, and zero when that difference is negative.</p>
+          <div class="grid-3">
+            <div class="field"><label for="wMother">Mother price</label><input id="wMother" type="number" value="1.11" step="0.001" /></div>
+            <div class="field"><label for="wEx">Exercise</label><input id="wEx" type="number" value="0.275" step="0.001" /></div>
+            <div class="field"><label for="wPrice">Warrant price</label><input id="wPrice" type="number" value="0.825" step="0.001" /></div>
+          </div>
+          <div class="out" id="wOut"></div>
+        </article>
+        <article class="card">
+          <span class="tag">Consolidation</span>
+          <h3>Fewer shares, higher price</h3>
+          <p>Also called a reverse split. Ten shares at RM0.10 become one share at RM1.00. The ringgit value is the same on the day it happens. Companies do it when the price looks like a penny stock, when listing rules or a PN17 / GN3 status make a higher price matter, when they want institutions to look again, or when they hope a tighter share count will calm the tape.</p>
+          <ul>
+            <li>AT Systematization: 30 into 1, book close 11 January 2024, ACE listing of the new shares the next day.</li>
+            <li>XOX: 30 into 1. Three thousand shares became 100.</li>
+            <li>Ageson: 15 into 1, taking about 1.56 billion shares to about 104 million, with a matching consolidation of its preference shares.</li>
+            <li>Icon Offshore proposed a capital reduction together with a consolidation over a share base of about 2.71 billion shares plus warrants.</li>
+          </ul>
+          <p>If the business is still weak, the new price can fall too. The action does not repair earnings.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="mind">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 1 · psychology</p>
+        <h2>Fear sells the low. Greed buys the story.</h2>
+        <p>The same market makes both mistakes. The remedy in the notes is boring on purpose: a written risk, a stop, a journal, and a refusal to let one headline resize the plan.</p>
+      </div>
+      <div class="split">
+        <article class="card">
+          <div class="chips">
+            <button type="button" class="chip on" data-scene="fear">Fear</button>
+            <button type="button" class="chip" data-scene="greed">Greed</button>
+            <button type="button" class="chip" data-scene="govern">Governance</button>
+          </div>
+          <h3 id="sceneTitle">Fear · glove unwind</h3>
+          <p id="sceneText">Top Glove, Hartalega, and Supermax rallied in 2020 on extraordinary demand, then fell hard as supply normalised. The programme uses that slide of more than 80% from the peak as a picture of panic selling after the story breaks. A pre-written exit rule gives the decision a home before the headline arrives.</p>
+          <div class="grid-2">
+            <div>
+              <h3>Fear looks like</h3>
+              <ul>
+                <li>Dumping shares in a crash, the way the KLCI was sold through the 2020 shock.</li>
+                <li>Overreacting to politics, policy, or one weak quarter in banks, oil and gas, or technology.</li>
+                <li>Refusing volatile businesses that are still well run, such as Inari or Frontken.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Greed looks like</h3>
+              <ul>
+                <li>Chasing a fast chart, including penny-stock swings such as DNEX.</li>
+                <li>Borrowing to enlarge a trade that already assumes you are right.</li>
+                <li>Joining a crowd. The glove boom is the local exhibit.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Discipline, as a checklist</h3>
+          <div class="steps">
+            <div class="step"><p>Write the loss you will accept before the order, as ringgit, as a percentage, and as a price.</p></div>
+            <div class="step"><p>Place the stop under support, under a moving average, or a multiple of the average true range. A 5% stop on a RM10 Tenaga entry is RM9.50. An ATR of RM0.20 suggests a stop about RM0.40 under entry if you use two ATRs.</p></div>
+            <div class="step"><p>Trail the stop once the trade works, so a gain is allowed to exist without being given back in full.</p></div>
+            <div class="step"><p>Know the local catalyst: policy, CPO, rates, results. Then wait. A long-term holding is allowed to be quiet.</p></div>
+            <div class="step"><p>Keep the journal: entry, exit, reason, result. The next plan is edited from that page, not from the last emotion.</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="charts">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 2 · charting</p>
+        <h2>Price has a grammar. Indicators are the grammar check.</h2>
+        <p>Candles describe a session. Fibonacci, bands, and moving averages describe the path. MACD, DMI, and RSI describe whether that path still has force.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card pattern">
+          <div class="sticks"><i class="stick down tall"></i><i class="stick hammer"></i></div>
+          <h3>Hammer</h3>
+          <p>Shows up after a decline. The real body sits near the top of the range and the lower wick is long: sellers pushed, buyers answered. A hanging man is the same shape after a rise. An inverted hammer and a shooting star flip the wick upward. The shooting star appears in an uptrend.</p>
+        </article>
+        <article class="card pattern">
+          <div class="sticks"><i class="stick doji"></i></div>
+          <h3>Doji</h3>
+          <p>Open and close are nearly the same price. Dragonfly, gravestone, long-legged, and doji-star variants change where that indecision sits. A doji after a run is a pause, and a pause is a place to look at the next candle rather than a command by itself.</p>
+        </article>
+        <article class="card pattern">
+          <div class="sticks"><i class="stick down"></i><i class="stick up tall"></i></div>
+          <h3>Engulfing</h3>
+          <p>Bullish: a downtrend, then a candle that opens below the previous close and closes above the previous open, body covering body. Bearish is the mirror in an uptrend. The programme also names harami, piercing, and dark cloud as the neighbouring two-candle forms.</p>
+        </article>
+        <article class="card pattern">
+          <div class="sticks"><i class="stick up"></i><i class="stick up tall"></i><i class="stick down"></i></div>
+          <h3>Context first</h3>
+          <p>A candle is a sentence inside a trend. The course pairs the pattern with the indicators below, then with the phase of the cycle, before anyone calls it a trade.</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <span class="tag">Φ = 1.618</span>
+          <h3>Fibonacci retracement</h3>
+          <p>The sequence 1, 1, 2, 3, 5, 8, 13… Neighbouring terms settle near 0.618 and 1.618. Alternating terms give 0.382 and 2.618. A further step gives 0.236. On a chart those become 23.6%, 38.2%, 61.8%, with 50% and 76.4% drawn alongside them. Extensions used later in Elliott work include 161.8% and 261.8%.</p>
+          <div class="grid-3">
+            <div class="field"><label for="fibHi">Swing high</label><input id="fibHi" type="number" value="1.2" step="0.01" /></div>
+            <div class="field"><label for="fibLo">Swing low</label><input id="fibLo" type="number" value="0.8" step="0.01" /></div>
+            <div class="field"><label for="fibDir">Measuring</label>
+              <select id="fibDir"><option value="up">Pullback in an uptrend</option><option value="down">Rebound in a downtrend</option></select>
+            </div>
+          </div>
+          <div class="out" id="fibOut"></div>
+        </article>
+        <article class="card">
+          <span class="tag">SMA 20, two deviations</span>
+          <h3>Bollinger bands</h3>
+          <p>The middle line is a 20-period average. The outer lines sit two standard deviations away. Expansion is volatility choosing a direction. Contraction is a pause. A squeeze is the tight coil before that choice. A close outside the band often comes back toward the band: a pause in the trend, which the notes call the pull-back effect. The middle band and the lower band also act as support in an advance.</p>
+          <canvas id="bandCanvas" style="width:100%;height:220px"></canvas>
+        </article>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px">
+        <article class="card">
+          <h3>Moving averages</h3>
+          <p>A simple average weighs each day equally. An exponential average weighs recent days more. The set used in class: EMA 10, 20, 30, 50, 80, 100, and SMA 200. Price above a rising average is the trend’s own support. A cross of a shorter average up through a longer one is the bullish tell, and the reverse is the bearish tell. The line is also a trailing place to hide a stop.</p>
+        </article>
+        <article class="card">
+          <h3>MACD</h3>
+          <p>MACD line = EMA 12 − EMA 26. Signal = EMA 9 of that line. Histogram = MACD − signal. The line reads trend: above zero is the uptrend cross, below zero the downtrend cross. The histogram reads momentum. A cross of the MACD line up through the signal is the bullish pair. A cross down is the bearish pair. Class charts often keep EMA 10 through 100 and SMA 200 on the same pane so the cross has company.</p>
+        </article>
+        <article class="card">
+          <h3>DMI and RSI</h3>
+          <p>DMI plots DI+ (upward strength), DI− (downward strength), and ADX (how strong the trend is, regardless of direction). ADX under 20 is a weak trend. ADX over 40 is a strong one. DI+ above DI− favours the bulls.</p>
+          <p>RSI runs from 0 to 100. The programme’s ramp:</p>
+        </article>
+      </div>
+      <article class="card" style="margin-top:16px">
+        <div class="chips">
+          <button type="button" class="chip on" data-rsi="0">1 · below 30</button>
+          <button type="button" class="chip" data-rsi="1">2 · cross 30</button>
+          <button type="button" class="chip" data-rsi="2">3 · through 50</button>
+          <button type="button" class="chip" data-rsi="3">4 · above 70</button>
+          <button type="button" class="chip" data-rsi="4">5 · back to 50</button>
+          <button type="button" class="chip" data-rsi="5">6 · under 50</button>
+        </div>
+        <p id="rsiText">RSI below 30: a weak market, and a place to watch for a possible base.</p>
+        <p>Above 70 is the overbought mark for taking profit. Below 30 is the oversold mark for preparing a buy. A cross up through 50 is the more bullish regime. A cross down through 50 is the more bearish one.</p>
+      </article>
+
+      <article class="card" style="margin-top:16px">
+        <h3>Four phases</h3>
+        <div class="phases">
+          <button type="button" class="phase on" data-phase="acc"><b>Accumulation</b><span>Buyers take the other side of a tired decline.</span></button>
+          <button type="button" class="phase" data-phase="mark"><b>Markup</b><span>The advance. Pullbacks find buyers.</span></button>
+          <button type="button" class="phase" data-phase="dist"><b>Distribution</b><span>Strength is sold into. Ranges widen.</span></button>
+          <button type="button" class="phase" data-phase="dec"><b>Decline</b><span>Sellers have the tape. Rallies fade.</span></button>
+        </div>
+        <p id="phaseText">After a decline, selling dries up and buyers quietly take control. Price looks dull. Volume is the clue that a base is forming.</p>
+        <p>The same four phases show up on a yearly chart and on a five-minute chart. Indicators are there to say which phase you are probably in, and candles are there to time the moment inside it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band alt" id="plan">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Day 2 · the trading plan</p>
+        <h2>Entry is the easy line. Size and exit do the work.</h2>
+        <p>A plan names the entry, the loss, the target, and the number of shares that keep the loss inside a pre-agreed ringgit amount.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Getting in</h3>
+          <ul>
+            <li>Technical: a pattern plus agreement from trend and momentum.</li>
+            <li>Fundamental: the business and the ratios still have to deserve the chart.</li>
+            <li>Intraday styles in the notes: momentum on 2–3× usual volume, breakouts through a level with volume, scalps of a few sen in liquid names, mean reversion back to VWAP or the bands, and range trades between a known high and low.</li>
+            <li>News: results, policy, CPO, rates, crude, and the overnight lead from China and the US. Export stocks also feel the ringgit.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Getting out</h3>
+          <ul>
+            <li>Reward at least twice the risk. A 10 sen stop wants a 20 sen target before the trade is worth writing down.</li>
+            <li>Targets sit on prior highs, Fibonacci extensions, or the next moving average. The Maybank sketch in class: a break of RM9.00, then RM9.30.</li>
+            <li>Stops sit beyond support, beyond a percentage you chose, or beyond recent low — and inside the ringgit you agreed to lose.</li>
+            <li>Widen both stop and target when the market is wild, and keep the ratio. Thin stocks need the wider stop because the fill slips.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Regulated short selling</h3>
+          <p>RSS is short selling inside Bursa and Securities Commission rules. The seller locates or borrows shares before the sale, so the trade is not a naked short. Orders are flagged. Brokers report aggregate short positions, and large positions draw a closer look. Only approved stocks are eligible. In a stressed market the exchange can tighten the window. Circuit breakers can also freeze a fast tape and leave an intraday position stuck.</p>
+          <p>The point of the framework is price discovery with a borrow behind it. The course treats the rest — volatility, costs, and leverage — as the reason most intraday plans fail when the journal is empty.</p>
+        </article>
+      </div>
+
+      <div class="split" style="margin-top:16px">
+        <form class="panel">
+          <h3>Position size</h3>
+          <p>Shares = risk in ringgit ÷ (entry − stop). Then round down to a board lot. The course example at RM1.55 with a recent low of RM1.45 risks 10 sen. RM500 ÷ 0.10 = 5,000 shares. Buying 10,000 would risk RM1,000 and break the budget.</p>
+          <div class="chips">
+            <button type="button" class="chip on" data-plan="500,1,0.95,1.2">1 : 4 showcase</button>
+            <button type="button" class="chip" data-plan="500,1.55,1.45,1.75">RM1.55 / 10 sen</button>
+            <button type="button" class="chip" data-plan="500,0.5,0.48,0.54">Case A</button>
+            <button type="button" class="chip" data-plan="1000,10,9.5,11">2% of RM50,000</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="pRisk">Ringgit at risk</label><input id="pRisk" type="number" value="500" min="0" /></div>
+            <div class="field"><label for="pEntry">Entry</label><input id="pEntry" type="number" value="1" step="0.001" /></div>
+            <div class="field"><label for="pStop">Stop</label><input id="pStop" type="number" value="0.95" step="0.001" /></div>
+            <div class="field"><label for="pTarget">Target</label><input id="pTarget" type="number" value="1.2" step="0.001" /></div>
+          </div>
+          <div class="out" id="planOut"></div>
+        </form>
+        <form class="panel">
+          <h3>Ten trades, on purpose</h3>
+          <p>Case A in the notes: price RM0.500, recent low RM0.480, risk RM500. The gap is 2 sen, so the budget buys 25,000 shares. A target at RM0.540 pays RM1,000. Risking RM500 to make RM1,000 is 1 to 2, the minimum the plan accepts. A wider stop, to RM0.470, cuts the size to about 16,600 shares.</p>
+          <div class="grid-2">
+            <div class="field"><label for="exTrades">Number of trades</label><input id="exTrades" type="number" value="10" min="1" /></div>
+            <div class="field"><label for="exWin">Win rate %</label><input id="exWin" type="number" value="50" min="0" max="100" /></div>
+            <div class="field"><label for="exRR">Reward per 1 risk</label><input id="exRR" type="number" value="4" min="0" step="0.1" /></div>
+            <div class="field"><label for="exRisk">Risk each trade (RM)</label><input id="exRisk" type="number" value="500" min="0" /></div>
+          </div>
+          <div class="out" id="exOut"></div>
+          <p>Five wins at RM2,000 and five losses at RM500 is the blackboard result: RM10,000 in, RM2,500 out, <b>RM7,500</b> left. You can be right only half the time if the winners are several times the losers, and if you actually take the loss at the stop.</p>
+        </form>
+      </div>
+
+      <article class="card" style="margin-top:16px">
+        <h3>Intraday, in one page</h3>
+        <div class="grid-3">
+          <p><b>Where it pays.</b> Liquid leaders such as Maybank and Tenaga, the KLCI ETF, plantation names when CPO moves, banks on a rate decision, oil and gas names such as Dialog on crude, and technology names that follow overseas tapes. Results season adds gaps.</p>
+          <p><b>Where it charges you.</b> Spreads, brokerage on every scratch, slippage in thin names, and the speed of a decision made without a stop. Margin makes a small move large in both directions.</p>
+          <p><b>How the notes close it.</b> Risk 1–2% of capital, stops just beyond the short-term level, a journal, and fewer positions than your attention can watch. Backtest on Malaysian history before the plan meets a live order.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <strong>Compiled by Deevanesh Nagarajan</strong>
+        <p>Study notes drawn from the Malaysian Indian Investment Programme, Level 2 Intermediate: Day 1 (22 March 2025) on portfolio diversification, fundamental analysis, and corporate actions; Day 2 on charting, trading plans, and simulated trading; plus the asset-class and market-structure chapters. Original course materials are the work of their authors, including Bursa Malaysia and CHK Consultancy Sdn Bhd. This page restates the ideas for study. It is not investment advice, not a solicitation, and not an official Bursa Malaysia publication. Market counts, fees, yields, and warrant prices are the programme’s teaching snapshots and can be out of date.</p>
+      </div>
+      <p>MIIP Desk</p>
+    </div>
+  </footer>
+  <script src="js/site.js" defer></script>
+</body>
+</html>

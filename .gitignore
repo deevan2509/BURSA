@@ -1,0 +1,5 @@
+*.pdf
+extracted/
+preview/
+.DS_Store
+Thumbs.db
